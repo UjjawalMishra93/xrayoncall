@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { getLocationBySlug, getAllLocationSlugs, locationDatabase } from "@/data/serviceLocations";
+import { getParentForChild } from "@/data/parentLocations";
 import LocalBookingSection from "./LocalBookingSection";
 
 interface PageProps {
@@ -110,9 +111,13 @@ export default async function SublocationPage({ params }: PageProps) {
   if (!slug) notFound();
 
   const location = getLocationBySlug(slug);
-  const nearbyLocations = Object.values(locationDatabase)
-    .filter((loc) => loc.slug !== location.slug && loc.region === location.region)
-    .slice(0, 8);
+  const parent = getParentForChild(location.slug, location.region);
+  const siblingAreas = (parent
+    ? parent.children.filter((child) => child.slug !== location.slug)
+    : Object.values(locationDatabase)
+        .filter((loc) => loc.slug !== location.slug && loc.region === location.region)
+        .map((loc) => ({ slug: loc.slug, name: loc.name, eta: loc.eta }))
+  ).slice(0, 8);
 
   const xrayScans = [
     { title: "Chest X-Ray", desc: "Lungs, heart & pleura", img: "/services/chest-xray.jpg", color: "from-blue-600 to-blue-800" },
@@ -158,9 +163,25 @@ export default async function SublocationPage({ params }: PageProps) {
               <Link href="/" className="hover:text-white transition-colors">Home</Link>
               <span className="text-blue-500">/</span>
               <Link href="/service-areas" className="hover:text-white transition-colors">Service Areas</Link>
+              {parent && (
+                <>
+                  <span className="text-blue-500">/</span>
+                  <Link href={`/service-areas/city/${parent.slug}`} className="hover:text-white transition-colors">
+                    {parent.name}
+                  </Link>
+                </>
+              )}
               <span className="text-blue-500">/</span>
               <span className="text-white font-bold">{location.name}</span>
             </div>
+            {parent && (
+              <Link
+                href={`/service-areas/city/${parent.slug}`}
+                className="inline-flex items-center gap-2 text-xs font-bold text-cyan-200 bg-white/10 border border-white/15 rounded-full px-3 py-1.5 mb-5 hover:bg-white/20 transition-colors"
+              >
+                Part of {parent.name} · view all areas
+              </Link>
+            )}
 
             <div className="grid lg:grid-cols-2 gap-10 items-end">
               {/* Left — headline content */}
@@ -563,17 +584,22 @@ export default async function SublocationPage({ params }: PageProps) {
         {/* ══════════════════════════════════════════════════════════════
             NEARBY LOCATIONS
         ══════════════════════════════════════════════════════════════ */}
-        {nearbyLocations.length > 0 && (
+        {siblingAreas.length > 0 && (
           <section className="py-14 bg-gray-50 border-t border-gray-100">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="flex items-center justify-between mb-5">
+              <div className="flex items-center justify-between mb-5 gap-3">
                 <h3 className="text-base font-black text-gray-900">
-                  Other Areas We Serve in {location.region}
+                  {parent ? `Other areas in ${parent.name}` : `Other areas in ${location.region}`}
                 </h3>
-                <Link href="/service-areas" className="text-xs font-bold text-blue-600 hover:underline">View all →</Link>
+                <Link
+                  href={parent ? `/service-areas/city/${parent.slug}` : "/service-areas"}
+                  className="text-xs font-bold text-blue-600 hover:underline shrink-0"
+                >
+                  {parent ? `All of ${parent.name} →` : "View all →"}
+                </Link>
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
-                {nearbyLocations.map((nearby) => (
+                {siblingAreas.map((nearby) => (
                   <Link
                     key={nearby.slug}
                     href={`/service-areas/${nearby.slug}`}

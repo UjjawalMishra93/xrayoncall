@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState, useRef } from "react";
+import { useState } from "react";
 import BookingModal from "@/components/BookingModal";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -573,155 +573,55 @@ function HowItWorks() {
 // ─── SERVICE LOCATIONS SECTION ─────────────────────────────────────────────────
 function ServiceLocations({ onBookClick }: { onBookClick: () => void }) {
   const regions = [
-    { id: "delhi",     label: "Delhi" },
-    { id: "noida",     label: "Noida" },
-    { id: "ghaziabad", label: "Ghaziabad" },
-    { id: "gurugram",  label: "Gurugram" },
+    { id: "delhi", label: "Delhi", detail: "South, West & North Delhi" },
+    { id: "noida", label: "Noida", detail: "Sectors, Expressway & Greater Noida" },
+    { id: "ghaziabad", label: "Ghaziabad", detail: "Indirapuram, Vaishali & Raj Nagar" },
+    { id: "gurugram", label: "Gurugram", detail: "DLF, Golf Course & Sohna Road" },
+    { id: "faridabad", label: "Faridabad", detail: "NIT, Green Field & Greater Faridabad" },
   ];
-
-  const subAreas: Record<string, string[]> = {
-    delhi: [
-      "Lajpat Nagar, Delhi", "Defence Colony, Delhi", "Saket, Delhi", "Vasant Kunj, Delhi",
-      "Vasant Vihar, Delhi", "Kalkaji, Delhi", "Govindpuri, Delhi", "CR Park, Delhi",
-      "Greater Kailash 1, Delhi", "Greater Kailash 2, Delhi", "Nehru Place, Delhi", "East of Kailash, Delhi",
-      "Kailash Colony, Delhi", "Jangpura, Delhi", "Malviya Nagar, Delhi", "Hauz Khas, Delhi",
-      "South Extension, Delhi", "Green Park, Delhi", "Safdarjung, Delhi", "RK Puram, Delhi",
-      "Dwarka, Delhi", "Janakpuri, Delhi", "Rohini, Delhi", "Pitampura, Delhi",
-      "Patel Nagar, Delhi", "Karol Bagh, Delhi", "Connaught Place, Delhi", "Laxmi Nagar, Delhi",
-      "Preet Vihar, Delhi", "Mayur Vihar, Delhi", "Shahdara, Delhi", "Dilshad Garden, Delhi",
-      "Vivek Vihar, Delhi", "Ashram, Delhi", "Sonia Vihar, Delhi",
-    ],
-    noida: [
-      "Sector 18, Noida", "Sector 62, Noida", "Sector 63, Noida", "Sector 137, Noida",
-      "Sector 150, Noida", "Sector 76, Noida", "Sector 77, Noida", "Sector 78, Noida",
-      "Sector 93, Noida", "Sector 100, Noida", "Sector 104, Noida", "Sector 110, Noida",
-      "Sector 120, Noida", "Sector 128, Noida", "Sector 168, Noida",
-    ],
-    ghaziabad: [
-      "Raj Nagar Extension, Ghaziabad", "Indirapuram, Ghaziabad", "Vasundhara, Ghaziabad",
-      "Vaishali, Ghaziabad", "Kaushambi, Ghaziabad", "Crossings Republik, Ghaziabad",
-      "Mohan Nagar, Ghaziabad", "Sahibabad, Ghaziabad", "Dasna, Ghaziabad",
-      "Govindpuram, Ghaziabad", "Shastri Nagar, Ghaziabad",
-    ],
-    gurugram: [
-      "DLF Phase 1, Gurugram", "DLF Phase 2, Gurugram", "DLF Phase 3, Gurugram", "DLF Phase 4, Gurugram",
-      "DLF Phase 5, Gurugram", "Golf Course Road, Gurugram", "Golf Course Extension Road, Gurugram", "Sohna Road, Gurugram",
-      "MG Road, Gurugram", "Cyber City, Gurugram", "Udyog Vihar, Gurugram", "Sushant Lok, Gurugram",
-      "South City 1, Gurugram", "South City 2, Gurugram", "Palam Vihar, Gurugram", "New Gurugram",
-      "Sector 14, Gurugram", "Sector 15, Gurugram", "Sector 23, Gurugram", "Sector 31, Gurugram",
-      "Sector 46, Gurugram", "Sector 47, Gurugram", "Sector 49, Gurugram", "Sector 56, Gurugram",
-      "Sector 57, Gurugram", "Sector 67, Gurugram", "Sector 70, Gurugram", "Sector 82, Gurugram",
-      "Sector 83, Gurugram", "Sector 90, Gurugram", "Sector 92, Gurugram",
-    ],
-  };
-
-  const [activeRegion, setActiveRegion] = useState<string | null>(null);
-  const subAreaRef = useRef<HTMLDivElement>(null);
-  const activeLabel = regions.find((r) => r.id === activeRegion)?.label ?? "";
-  const activeAreas = activeRegion ? (subAreas[activeRegion] ?? []) : [];
-
-  function handleRegionClick(id: string) {
-    setActiveRegion((prev) => {
-      const next = prev === id ? null : id;
-      if (next) {
-        setTimeout(() => {
-          subAreaRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-        }, 50);
-      }
-      return next;
-    });
-  }
 
   return (
     <section id="service-locations" className="py-14 sm:py-20 bg-[#f7f9fc]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
         <div className="text-center mb-3">
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#0a2540] tracking-tight leading-tight">
             Areas We Serve in Delhi NCR
           </h2>
           <div className="mt-3 mx-auto w-14 sm:w-16 h-[3px] bg-blue-600 rounded-full" />
           <p className="text-gray-500 text-xs sm:text-sm md:text-base mt-3 sm:mt-4 italic">
-            Fast Home X-Ray Services Available Across Delhi NCR
+            Open a city for portable X-ray, ECG, and every locality we cover
           </p>
         </div>
 
-        {/* Region Tabs - 2 cols on mobile, 4 on tablet/laptop */}
-        <div className="mt-8 sm:mt-10 grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
-          {regions.map((region) => {
-            const isActive = activeRegion === region.id;
-            return (
-              <button
-                key={region.id}
-                type="button"
-                onClick={() => handleRegionClick(region.id)}
-                className={`rounded-xl sm:rounded-2xl px-3 sm:px-4 py-3.5 sm:py-4 text-xs sm:text-sm font-semibold text-center transition-all duration-200 cursor-pointer border ${
-                  isActive
-                    ? "bg-blue-700 text-white border-blue-700 shadow-md"
-                    : "bg-white text-blue-600 border-gray-200 hover:border-blue-300 hover:shadow-xs"
-                }`}
-              >
-                {region.label}
-              </button>
-            );
-          })}
+        <div className="mt-8 sm:mt-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3">
+          {regions.map((region) => (
+            <Link
+              key={region.id}
+              href={`/service-areas/city/${region.id}`}
+              className="rounded-xl sm:rounded-2xl px-3 sm:px-4 py-3.5 sm:py-4 text-center transition-all duration-200 border bg-white text-blue-700 border-gray-200 hover:border-blue-400 hover:shadow-md"
+            >
+              <span className="block text-sm sm:text-base font-extrabold">{region.label}</span>
+              <span className="block text-[10px] sm:text-xs font-medium text-gray-500 mt-1 leading-snug">{region.detail}</span>
+            </Link>
+          ))}
         </div>
 
-        {/* Sub-areas */}
-        {activeRegion && activeAreas.length > 0 && (
-          <div ref={subAreaRef} className="mt-8 sm:mt-10 scroll-mt-24">
-            {/* Sub-section Header */}
-            <div className="text-center mb-3">
-              <h3 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#0a2540] tracking-tight">
-                Areas We Serve in {activeLabel}
-              </h3>
-              <div className="mt-3 mx-auto w-14 sm:w-16 h-[3px] bg-blue-600 rounded-full" />
-              <p className="text-gray-500 text-xs sm:text-sm md:text-base mt-3 sm:mt-4 italic">
-                Fast Home X-Ray Services Available Across {activeLabel}
-              </p>
-            </div>
-
-            <div className="mt-6 sm:mt-8 grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 sm:gap-3">
-              {activeAreas.map((area) => {
-                const slug = area
-                  .split(",")[0]
-                  .toLowerCase()
-                  .replace(/[()]/g, "")
-                  .replace(/&/g, "and")
-                  .trim()
-                  .replace(/\s+/g, "-");
-                return (
-                  <Link
-                    key={area}
-                    href={`/service-areas/${slug}`}
-                    className="group bg-white rounded-xl sm:rounded-2xl border border-gray-200 px-3 sm:px-4 py-3 sm:py-3.5 text-xs sm:text-sm font-semibold text-blue-600 text-center shadow-xs hover:shadow-md hover:border-blue-400 hover:bg-blue-50/50 transition-all duration-200 break-words flex items-center justify-center gap-1.5"
-                  >
-                    <span>{area}</span>
-                    <span className="text-blue-400 group-hover:text-blue-700 transition-colors">→</span>
-                  </Link>
-                );
-              })}
-            </div>
-
-            {/* CTA */}
-            <div className="mt-8 text-center px-2">
-              <p className="text-xs sm:text-sm text-gray-500 mb-3">
-                Don&apos;t see your area?{" "}
-                <a href="tel:+919205761556" className="text-blue-600 font-semibold hover:underline">
-                  Call 9205761556
-                </a>{" "}
-                — we may still be able to serve you!
-              </p>
-              <button
-                type="button"
-                onClick={onBookClick}
-                className="inline-flex items-center justify-center gap-2 bg-blue-700 hover:bg-blue-800 text-white px-6 sm:px-7 py-3 rounded-full font-bold text-xs sm:text-sm transition-colors shadow-md cursor-pointer w-full sm:w-auto"
-              >
-                Book Doorstep X-ray in {activeLabel} <ArrowRightIcon className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
-        )}
+        <div className="mt-8 text-center px-2">
+          <p className="text-xs sm:text-sm text-gray-500 mb-3">
+            Don&apos;t see your area?{" "}
+            <a href="tel:+919205761556" className="text-blue-600 font-semibold hover:underline">
+              Call 9205761556
+            </a>{" "}
+            — we may still be able to serve you!
+          </p>
+          <button
+            type="button"
+            onClick={onBookClick}
+            className="inline-flex items-center justify-center gap-2 bg-blue-700 hover:bg-blue-800 text-white px-6 sm:px-7 py-3 rounded-full font-bold text-xs sm:text-sm transition-colors shadow-md cursor-pointer w-full sm:w-auto"
+          >
+            Book Doorstep X-ray <ArrowRightIcon className="w-4 h-4" />
+          </button>
+        </div>
       </div>
     </section>
   );

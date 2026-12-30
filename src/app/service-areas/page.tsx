@@ -52,6 +52,7 @@ function SparklesIcon({ className }: { className?: string }) {
 const cityAreas = [
   {
     city: "Delhi (All Regions)",
+    parentSlug: "delhi",
     dispatchTime: "30 - 45 Mins",
     hubs: "South, West, North, East, Central & Dwarka",
     localities: [
@@ -63,6 +64,7 @@ const cityAreas = [
   },
   {
     city: "Gurgaon (Gurugram)",
+    parentSlug: "gurugram",
     dispatchTime: "30 - 45 Mins",
     hubs: "Cyber City, DLF Phases, Golf Course Rd & Sohna Rd",
     localities: [
@@ -74,6 +76,7 @@ const cityAreas = [
   },
   {
     city: "Noida & Greater Noida",
+    parentSlug: "noida",
     dispatchTime: "35 - 50 Mins",
     hubs: "Expressway, Sector 18, 62 & Greater Noida West",
     localities: [
@@ -84,6 +87,7 @@ const cityAreas = [
   },
   {
     city: "Faridabad",
+    parentSlug: "faridabad",
     dispatchTime: "35 - 50 Mins",
     hubs: "NIT, Green Field & Greater Faridabad",
     localities: [
@@ -93,6 +97,7 @@ const cityAreas = [
   },
   {
     city: "Ghaziabad",
+    parentSlug: "ghaziabad",
     dispatchTime: "35 - 50 Mins",
     hubs: "Indirapuram, Vaishali & Raj Nagar",
     localities: [
@@ -102,6 +107,7 @@ const cityAreas = [
   },
   {
     city: "Extended NCR Hubs",
+    parentSlug: "extended-ncr",
     dispatchTime: "45 - 60 Mins",
     hubs: "Industrial & Satellite Zones",
     localities: [
@@ -199,7 +205,9 @@ export default function ServiceAreasPage() {
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-3">
                       <h2 className="text-xl font-extrabold text-gray-900">
-                        {item.city}
+                        <Link href={`/service-areas/city/${item.parentSlug}`} className="hover:text-blue-700">
+                          {item.city}
+                        </Link>
                       </h2>
                       <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
                         <ClockIcon className="w-3 h-3" />
@@ -207,9 +215,16 @@ export default function ServiceAreasPage() {
                       </span>
                     </div>
 
-                    <p className="text-xs text-blue-600 font-semibold mb-4">
+                    <p className="text-xs text-blue-600 font-semibold mb-2">
                       Key Hubs: {item.hubs}
                     </p>
+                    <Link
+                      href={`/service-areas/city/${item.parentSlug}`}
+                      className="inline-flex items-center gap-1 text-xs font-bold text-blue-700 mb-4 hover:underline"
+                    >
+                      View X-ray, ECG & sublocations
+                      <ArrowRightIcon className="w-3.5 h-3.5" />
+                    </Link>
 
                     {/* Sublocation interactive links */}
                     <div className="flex flex-wrap gap-1.5 mb-6">
